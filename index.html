@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en-CA">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Unitwise | Break-even calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f4f4ec;
+      color: #112f2b;
+      font: 16px/1.5 system-ui;
+      margin: 0;
+    }
+    main {
+      width: min(960px, 92%);
+      margin: 32px auto;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #c6cec7;
+      padding-bottom: 18px;
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    strong:before {
+      content: "◩";
+      color: #008064;
+      margin-right: 8px;
+    }
+    small,
+    summary {
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+      margin: 36px 0 10px;
+    }
+    p {
+      margin: 0 0 24px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 4fr 6fr;
+      gap: 18px;
+    }
+    section {
+      background: white;
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 32px);
+      min-width: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    input {
+      display: block;
+      width: 100%;
+      font: 500 17px system-ui;
+      padding: 9px 12px;
+      margin-top: 5px;
+      border: 1px solid #bccbc4;
+      border-radius: 8px;
+      color: inherit;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button {
+      background: #dff4cf;
+      border: 0;
+      padding: 9px 13px;
+      border-radius: 9px;
+      color: #123d33;
+      font-weight: 700;
+    }
+    #panel {
+      background: #103e37;
+      color: white;
+      overflow-wrap: anywhere;
+    }
+    #big {
+      font-size: clamp(36px, 5vw, 54px);
+      letter-spacing: -0.045em;
+      color: #ccfa92;
+      font-weight: 700;
+    }
+    #panel .row {
+      border-top: 1px solid #437068;
+      padding: 10px 0;
+      font-size: 15px;
+    }
+    #panel p {
+      color: #c5ded4;
+      margin-bottom: 18px;
+    }
+    progress {
+      width: 100%;
+      height: 15px;
+      accent-color: #bef486;
+      margin: 10px 0;
+    }
+    details {
+      margin: 20px 0;
+      padding: 16px 0;
+      border-block: 1px solid #c6cec7;
+    }
+    details p {
+      margin: 12px 0;
+    }
+    footer {
+      font-size: 14px;
+    }
+    a {
+      color: inherit;
+    }
+    @media (max-width: 680px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      main {
+        margin: 16px auto;
+      }
+      h1 {
+        margin-top: 22px;
+      }
+    }
+    @media print {
+      button {
+        display: none;
+      }
+      #panel,
+      #panel p,
+      #big {
+        color: black;
+        background: white;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong>Unitwise</strong
+      ><small>CAD &nbsp; / &nbsp; Monthly planner</small>
+    </header>
+    <h1>How many units cover your costs?</h1>
+    <p>Try a new price or change your monthly sales to see how profit moves.</p>
+    <article>
+      <section>
+        <div class="row">
+          <h2>Your numbers</h2>
+          <button id="reset">Reset example</button>
+        </div>
+        <form id="inputs">
+          <label
+            >Price per unit ($)<input inputmode="decimal" value="50"
+          /></label>
+          <label
+            >Variable cost per unit ($)<input inputmode="decimal" value="30"
+          /></label>
+          <label
+            >Monthly fixed costs ($)<input inputmode="decimal" value="2400"
+          /></label>
+          <label
+            >Expected units sold<input inputmode="numeric" value="150"
+          /></label>
+          <label
+            >Monthly profit goal ($)<input inputmode="decimal" value="1000"
+          /></label>
+        </form>
+      </section>
+      <section id="panel" aria-live="polite"></section>
+    </article>
+    <details>
+      <summary>Show my calculation and assumptions</summary>
+      <p id="math"></p>
+      <p>
+        Use one product or service and Canadian dollars before sales tax.
+        Include all per-unit costs in variable cost. This model assumes constant
+        prices, constant unit costs and flat monthly overhead within the sales
+        range. Profit excludes income tax and financing costs. It does not
+        measure cash flow.
+      </p>
+      <a
+        href="https://openstax.org/books/principles-managerial-accounting/pages/3-summary"
+        >Reference · OpenStax Managerial Accounting, chapter 3</a
+      >
+    </details>
+    <footer>
+      Offline calculator · Inputs stay on this device<button id="save">
+        Export CSV ↓
+      </button>
+    </footer>
+  </main>
+  <script>
+    function calculate(values) {
+      const cents = values.map((raw, i) => {
+        const s = raw.trim();
+        if (
+          !/^\d{1,7}(\.\d{1,2})?$/.test(s) ||
+          (i === 3 && !/^\d{1,6}$/.test(s))
+        )
+          throw Error(
+            i === 3
+              ? "Enter whole units from 0 to 999999."
+              : "Enter nonnegative amounts up to $9,999,999.99 with at most two decimal places. Leave out commas and currency signs.",
+          );
+        return i === 3 ? Number(s) : Math.round(Number(s) * 100);
+      });
+      const [price, cost, fixed, units, goal] = cents;
+      const margin = price - cost;
+      const required = (amount) =>
+        amount === 0 ? 0 : margin > 0 ? Math.ceil(amount / margin) : null;
+      return {
+        price,
+        cost,
+        fixed,
+        units,
+        goal,
+        margin,
+        be: required(fixed),
+        target: required(fixed + goal),
+        sales: price * units,
+        profit: margin * units - fixed,
+      };
+    }
+  </script>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const cash = (n) =>
+      (n / 100).toLocaleString("en-CA", {
+        style: "currency",
+        currency: "CAD",
+        currencyDisplay: "narrowSymbol",
+      });
+    const num = (n) => (n === null ? "Unreachable" : n.toLocaleString("en-CA"));
+    const fields = [...document.querySelectorAll("input")];
+    let data;
+    function render() {
+      const panel = byId("panel"),
+        math = byId("math");
+      try {
+        data = calculate(fields.map((f) => f.value));
+      } catch (error) {
+        panel.textContent = error.message;
+        math.textContent = "Check your inputs.";
+        byId("save").disabled = true;
+        return;
+      }
+      byId("save").disabled = false;
+      const {
+        price,
+        cost,
+        fixed,
+        units,
+        goal,
+        margin,
+        be,
+        target,
+        sales,
+        profit,
+      } = data;
+      const row = (k, v) =>
+        '<div class="row"><span>' + k + "</span><b>" + v + "</b></div>";
+      const note =
+        margin < 0
+          ? "Each sale increases your loss. Raise the price or reduce unit cost."
+          : margin === 0
+            ? "Each sale contributes $0 toward overhead."
+            : units < be
+              ? num(be - units) + " more units to cover costs."
+              : num(units - be) + " units above the minimum needed.";
+      panel.innerHTML =
+        '<small>MONTHLY BREAK-EVEN</small><div id="big">' +
+        num(be) +
+        (be === null ? "" : " units") +
+        "</div><p>" +
+        note +
+        "</p>" +
+        row("Contribution per unit", cash(margin)) +
+        row("Expected revenue", cash(sales)) +
+        row("Operating profit", cash(profit)) +
+        row("Units for profit goal", num(target)) +
+        (target > 0
+          ? '<progress aria-label="Units sold toward goal" max="' +
+            target +
+            '" value="' +
+            units +
+            '"></progress>'
+          : "") +
+        "<p>" +
+        (profit >= goal
+          ? "Goal reached. " + cash(profit - goal) + " above target."
+          : margin > 0
+            ? num(target - units) + " more units to reach your goal."
+            : "Your current plan misses the goal by " +
+              cash(goal - profit) +
+              ".") +
+        "</p>";
+      math.textContent =
+        "Contribution = " +
+        cash(price) +
+        " − " +
+        cash(cost) +
+        " = " +
+        cash(margin) +
+        ". Profit = " +
+        num(units) +
+        " × " +
+        cash(margin) +
+        " − " +
+        cash(fixed) +
+        " = " +
+        cash(profit) +
+        ". " +
+        (margin > 0
+          ? "Break-even units = " +
+            cash(fixed) +
+            " ÷ " +
+            cash(margin) +
+            ". Goal units = (" +
+            cash(fixed) +
+            " + " +
+            cash(goal) +
+            ") ÷ " +
+            cash(margin) +
+            ". Round both up to whole units."
+          : "With zero or negative contribution, only zero overhead can be covered, at zero sales. A positive goal is unreachable.");
+    }
+    byId("inputs").oninput = render;
+    byId("reset").onclick = () => {
+      byId("inputs").reset();
+      render();
+    };
+    byId("save").onclick = () => {
+      const rows = Object.entries(data).map(([key, v]) => [
+        key,
+        v === null
+          ? "Unreachable"
+          : ["units", "be", "target"].includes(key)
+            ? v
+            : (v / 100).toFixed(2),
+      ]);
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob(
+          [
+            "Monthly metric,Value (CAD or units)\r\n" +
+              rows.map((r) => r.join(",")).join("\r\n"),
+          ],
+          { type: "text/csv" },
+        ),
+      );
+      link.download = "unitwise.csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+    render();
+  </script>
+</html>
