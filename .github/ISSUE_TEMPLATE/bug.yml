@@ -1,0 +1,36 @@
+name: Report a problem
+description: Report a calculation error, display problem or unexpected behaviour.
+body:
+- type: markdown
+  attributes:
+    value: This report will be public. Use fictional examples and leave out personal
+      or financial records.
+- type: textarea
+  id: tool
+  attributes:
+    label: Calculator or feature
+    description: Example — Sales tax on Safari for iPhone
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps and fictional inputs
+    description: Include the values, selected options and steps needed to reproduce
+      this.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Expected result
+    description: Explain your calculation or link a reference if available.
+  validations:
+    required: true
+- type: textarea
+  id: observed
+  attributes:
+    label: Actual result
+    description: What did you see instead?
+  validations:
+    required: true

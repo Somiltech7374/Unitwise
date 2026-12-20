@@ -4,6 +4,8 @@
 
 Ten calculators for accounting students, small businesses and households in Canada. Use the sidebar on desktop or the calculator menu on mobile. Amounts are in Canadian dollars. No installation, login, tracking scripts or remote calculation service required.
 
+[Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Report a problem or suggest a feature](https://github.com/Somiltech7374/Unitwise/issues/new/choose)
+
 ## Try a price change
 
 Start with **Break-even** and select **Compare scenarios**. Change the price from $50 to $45. At 150 sales per month and $30 variable cost, monthly operating profit falls from $600 to a loss of $150. The break-even threshold rises from 120 to 160 units.
@@ -37,7 +39,7 @@ Open **How this works** under each tool for the formula and its limits. These ar
 
 Download index.html and open it in a browser for offline use. Run `node test.cjs` from the project root with Node.js 18 or newer. No dependencies. The first script contains the calculations and the second handles the user interface. To add a calculator, give it a unique ID, fields, method and run function in toolsList. Include normal, invalid and boundary examples in the tests.
 
-[Report a bug or request a feature](https://github.com/Somiltech7374/Unitwise/issues/new). Include the tool name, sample inputs, expected result and observed result. Use invented figures and leave personal details out of public issues.
+[Report a bug or request a feature](https://github.com/Somiltech7374/Unitwise/issues/new/choose). Include the tool name, sample inputs, expected result and observed result. Use invented figures and leave personal details out of public issues.
 
 ## Release history
 

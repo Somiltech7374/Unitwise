@@ -1,0 +1,29 @@
+name: Suggest a feature
+description: Propose a calculator or an improvement to the toolkit.
+body:
+- type: markdown
+  attributes:
+    value: This report will be public. Use fictional examples and leave out personal
+      or financial records.
+- type: textarea
+  id: need
+  attributes:
+    label: What decision are you trying to make?
+    description: Describe where the current calculator falls short.
+  validations:
+    required: true
+- type: textarea
+  id: example
+  attributes:
+    label: Example inputs and desired output
+    description: Use fictional figures. Include the desired units and rounding if
+      relevant.
+  validations:
+    required: true
+- type: textarea
+  id: source
+  attributes:
+    label: Reference or alternative
+    description: Link an official source or explain your current workaround.
+  validations:
+    required: false
