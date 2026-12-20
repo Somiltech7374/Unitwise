@@ -1,380 +1,1254 @@
 <!doctype html>
 <html lang="en-CA">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Unitwise | Break-even calculator</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      background: #f4f4ec;
-      color: #112f2b;
-      font: 16px/1.5 system-ui;
-      margin: 0;
-    }
-    main {
-      width: min(960px, 92%);
-      margin: 32px auto;
-    }
-    header,
-    footer,
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    header {
-      border-bottom: 1px solid #c6cec7;
-      padding-bottom: 18px;
-    }
-    strong {
-      font-size: 22px;
-      letter-spacing: -1px;
-    }
-    strong:before {
-      content: "◩";
-      color: #008064;
-      margin-right: 8px;
-    }
-    small,
-    summary {
-      font-weight: 600;
-    }
-    h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      letter-spacing: -0.055em;
-      line-height: 1.1;
-      margin: 36px 0 10px;
-    }
-    p {
-      margin: 0 0 24px;
-    }
-    article {
-      display: grid;
-      grid-template-columns: 4fr 6fr;
-      gap: 18px;
-    }
-    section {
-      background: white;
-      border-radius: 20px;
-      padding: clamp(18px, 3vw, 32px);
-      min-width: 0;
-    }
-    h2 {
-      font-size: 20px;
-      margin: 0;
-    }
-    label {
-      display: block;
-      margin-top: 14px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    input {
-      display: block;
-      width: 100%;
-      font: 500 17px system-ui;
-      padding: 9px 12px;
-      margin-top: 5px;
-      border: 1px solid #bccbc4;
-      border-radius: 8px;
-      color: inherit;
-    }
-    button,
-    summary {
-      cursor: pointer;
-    }
-    button {
-      background: #dff4cf;
-      border: 0;
-      padding: 9px 13px;
-      border-radius: 9px;
-      color: #123d33;
-      font-weight: 700;
-    }
-    #panel {
-      background: #103e37;
-      color: white;
-      overflow-wrap: anywhere;
-    }
-    #big {
-      font-size: clamp(36px, 5vw, 54px);
-      letter-spacing: -0.045em;
-      color: #ccfa92;
-      font-weight: 700;
-    }
-    #panel .row {
-      border-top: 1px solid #437068;
-      padding: 10px 0;
-      font-size: 15px;
-    }
-    #panel p {
-      color: #c5ded4;
-      margin-bottom: 18px;
-    }
-    progress {
-      width: 100%;
-      height: 15px;
-      accent-color: #bef486;
-      margin: 10px 0;
-    }
-    details {
-      margin: 20px 0;
-      padding: 16px 0;
-      border-block: 1px solid #c6cec7;
-    }
-    details p {
-      margin: 12px 0;
-    }
-    footer {
-      font-size: 14px;
-    }
-    a {
-      color: inherit;
-    }
-    @media (max-width: 680px) {
-      article {
-        grid-template-columns: 1fr;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Unitwise · Canadian financial calculators</title>
+    <meta
+      name="description"
+      content="Ten free Canadian business and personal finance calculators with formulas, side-by-side comparisons and CSV exports."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5f9;
+        color: #19233c;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        --ink: #172541;
+        --blue: #3948ae;
+        --line: #dce1ee;
+        --muted: #55637c;
+      }
+      header {
+        background: var(--ink);
+        color: white;
+      }
+      header > div,
+      main,
+      footer {
+        width: min(1220px, 94%);
+        margin: auto;
+      }
+      header > div,
+      footer,
+      .row,
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header > div {
+        min-height: 72px;
+      }
+      .brand {
+        font: bold 25px system-ui;
+        letter-spacing: -1px;
+      }
+      .brand svg {
+        width: 35px;
+      }
+      header a {
+        color: white;
+        text-decoration: none;
+      }
+      header small {
+        color: #a6eddc;
       }
       main {
-        margin: 16px auto;
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 3vw;
+        padding: 36px 0;
+      }
+      article,
+      section,
+      aside,
+      form {
+        min-width: 0;
+      }
+      nav {
+        display: grid;
+        gap: 3px;
+      }
+      nav small,
+      .cap {
+        font: bold 11px/1.6 system-ui;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      nav small {
+        margin: 21px 10px 6px;
+      }
+      nav small:first-child {
+        margin-top: 0;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 9px 13px;
+        border-radius: 10px;
+        background: white;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      button:hover {
+        background: #eef0ff;
+        color: var(--blue);
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      nav button {
+        background: transparent;
+        border: 0;
+        text-align: left;
+        color: #44516a;
+        padding: 10px;
+      }
+      nav button[aria-current="true"] {
+        background: #e1e5ff;
+        color: #2a379b;
+      }
+      nav span {
+        font: 12px monospace;
+        margin-right: 12px;
+        opacity: 0.78;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
       }
       h1 {
-        margin-top: 22px;
+        font-size: clamp(30px, 3.4vw, 43px);
+        line-height: 1.16;
+        letter-spacing: -0.05em;
+        margin: 6px 0 10px;
       }
-    }
-    @media print {
-      button {
-        display: none;
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.4px;
       }
-      #panel,
-      #panel p,
-      #big {
-        color: black;
+      p {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 18px;
+        margin: 23px 0 16px;
+      }
+      .card,
+      details {
+        border-radius: 19px;
+        border: 1px solid var(--line);
+        padding: clamp(18px, 2vw, 27px);
         background: white;
       }
-    }
-  </style>
-  <main>
-    <header>
-      <strong>Unitwise</strong
-      ><small>CAD &nbsp; / &nbsp; Monthly planner</small>
-    </header>
-    <h1>How many units cover your costs?</h1>
-    <p>Try a new price or change your monthly sales to see how profit moves.</p>
-    <article>
-      <section>
-        <div class="row">
-          <h2>Your numbers</h2>
-          <button id="reset">Reset example</button>
-        </div>
-        <form id="inputs">
-          <label
-            >Price per unit ($)<input inputmode="decimal" value="50"
-          /></label>
-          <label
-            >Variable cost per unit ($)<input inputmode="decimal" value="30"
-          /></label>
-          <label
-            >Monthly fixed costs ($)<input inputmode="decimal" value="2400"
-          /></label>
-          <label
-            >Expected units sold<input inputmode="numeric" value="150"
-          /></label>
-          <label
-            >Monthly profit goal ($)<input inputmode="decimal" value="1000"
-          /></label>
-        </form>
-      </section>
-      <section id="panel" aria-live="polite"></section>
-    </article>
-    <details>
-      <summary>Show my calculation and assumptions</summary>
-      <p id="math"></p>
-      <p>
-        Use one product or service and Canadian dollars before sales tax.
-        Include all per-unit costs in variable cost. This model assumes constant
-        prices, constant unit costs and flat monthly overhead within the sales
-        range. Profit excludes income tax and financing costs. It does not
-        measure cash flow.
-      </p>
-      <a
-        href="https://openstax.org/books/principles-managerial-accounting/pages/3-summary"
-        >Reference · OpenStax Managerial Accounting, chapter 3</a
-      >
-    </details>
-    <footer>
-      Offline calculator · Inputs stay on this device<button id="save">
-        Export CSV ↓
-      </button>
-    </footer>
-  </main>
-  <script>
-    function calculate(values) {
-      const cents = values.map((raw, i) => {
-        const s = raw.trim();
-        if (
-          !/^\d{1,7}(\.\d{1,2})?$/.test(s) ||
-          (i === 3 && !/^\d{1,6}$/.test(s))
-        )
-          throw Error(
-            i === 3
-              ? "Enter whole units from 0 to 999999."
-              : "Enter nonnegative amounts up to $9,999,999.99 with at most two decimal places. Leave out commas and currency signs.",
-          );
-        return i === 3 ? Number(s) : Math.round(Number(s) * 100);
-      });
-      const [price, cost, fixed, units, goal] = cents;
-      const margin = price - cost;
-      const required = (amount) =>
-        amount === 0 ? 0 : margin > 0 ? Math.ceil(amount / margin) : null;
-      return {
-        price,
-        cost,
-        fixed,
-        units,
-        goal,
-        margin,
-        be: required(fixed),
-        target: required(fixed + goal),
-        sales: price * units,
-        profit: margin * units - fixed,
-      };
-    }
-  </script>
-  <script>
-    const byId = (id) => document.getElementById(id);
-    const cash = (n) =>
-      (n / 100).toLocaleString("en-CA", {
-        style: "currency",
-        currency: "CAD",
-        currencyDisplay: "narrowSymbol",
-      });
-    const num = (n) => (n === null ? "Unreachable" : n.toLocaleString("en-CA"));
-    const fields = [...document.querySelectorAll("input")];
-    let data;
-    function render() {
-      const panel = byId("panel"),
-        math = byId("math");
-      try {
-        data = calculate(fields.map((f) => f.value));
-      } catch (error) {
-        panel.textContent = error.message;
-        math.textContent = "Check your inputs.";
-        byId("save").disabled = true;
-        return;
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 550;
+        margin-top: 14px;
       }
-      byId("save").disabled = false;
-      const {
-        price,
-        cost,
-        fixed,
-        units,
-        goal,
-        margin,
-        be,
-        target,
-        sales,
-        profit,
-      } = data;
-      const row = (k, v) =>
-        '<div class="row"><span>' + k + "</span><b>" + v + "</b></div>";
-      const note =
-        margin < 0
-          ? "Each sale increases your loss. Raise the price or reduce unit cost."
-          : margin === 0
-            ? "Each sale contributes $0 toward overhead."
-            : units < be
-              ? num(be - units) + " more units to cover costs."
-              : num(units - be) + " units above the minimum needed.";
-      panel.innerHTML =
-        '<small>MONTHLY BREAK-EVEN</small><div id="big">' +
-        num(be) +
-        (be === null ? "" : " units") +
-        "</div><p>" +
-        note +
-        "</p>" +
-        row("Contribution per unit", cash(margin)) +
-        row("Expected revenue", cash(sales)) +
-        row("Operating profit", cash(profit)) +
-        row("Units for profit goal", num(target)) +
-        (target > 0
-          ? '<progress aria-label="Units sold toward goal" max="' +
-            target +
-            '" value="' +
-            units +
-            '"></progress>'
-          : "") +
-        "<p>" +
-        (profit >= goal
-          ? "Goal reached. " + cash(profit - goal) + " above target."
-          : margin > 0
-            ? num(target - units) + " more units to reach your goal."
-            : "Your current plan misses the goal by " +
-              cash(goal - profit) +
-              ".") +
-        "</p>";
-      math.textContent =
-        "Contribution = " +
-        cash(price) +
-        " − " +
-        cash(cost) +
-        " = " +
-        cash(margin) +
-        ". Profit = " +
-        num(units) +
-        " × " +
-        cash(margin) +
-        " − " +
-        cash(fixed) +
-        " = " +
-        cash(profit) +
-        ". " +
-        (margin > 0
-          ? "Break-even units = " +
-            cash(fixed) +
-            " ÷ " +
-            cash(margin) +
-            ". Goal units = (" +
-            cash(fixed) +
-            " + " +
-            cash(goal) +
-            ") ÷ " +
-            cash(margin) +
-            ". Round both up to whole units."
-          : "With zero or negative contribution, only zero overhead can be covered, at zero sales. A positive goal is unreachable.");
-    }
-    byId("inputs").oninput = render;
-    byId("reset").onclick = () => {
-      byId("inputs").reset();
-      render();
-    };
-    byId("save").onclick = () => {
-      const rows = Object.entries(data).map(([key, v]) => [
-        key,
-        v === null
-          ? "Unreachable"
-          : ["units", "be", "target"].includes(key)
-            ? v
-            : (v / 100).toFixed(2),
-      ]);
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(
-        new Blob(
-          [
-            "Monthly metric,Value (CAD or units)\r\n" +
-              rows.map((r) => r.join(",")).join("\r\n"),
+      input,
+      select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        background: #fafbfe;
+        font-size: 16px;
+        border: 1px solid #ccd3e1;
+        border-radius: 9px;
+        padding: 10px;
+        margin: 5px 0 0;
+        font-variant-numeric: tabular-nums;
+      }
+      input:focus,
+      select:focus,
+      button:focus-visible {
+        outline: 3px solid #98aaff;
+      }
+      input[aria-invalid="true"] {
+        border-color: #ac3046;
+      }
+      #result {
+        background: linear-gradient(140deg, #233967, #18253f 70%);
+        color: white;
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+      }
+      #result .cap {
+        color: #bed0ee;
+      }
+      #result p {
+        color: #d3def3;
+        font-size: 14px;
+        margin: 8px 0 18px;
+      }
+      #result .row {
+        border-top: 1px solid #445374;
+        padding: 10px 0;
+        font-size: 14px;
+      }
+      #result b {
+        color: #91f2d6;
+        font-size: clamp(27px, 3vw, 38px);
+        letter-spacing: -0.04em;
+        display: block;
+        line-height: 1.25;
+        margin-top: 6px;
+      }
+      #result strong {
+        margin-left: auto;
+      }
+      #result .bar {
+        height: 8px;
+        background: #425475;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 6px 0 12px;
+      }
+      .bar i {
+        height: 100%;
+        display: block;
+        background: #87e5cb;
+        border-radius: 10px;
+      }
+      #result .key {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: #e0ebff;
+        font-size: 13px;
+      }
+      .chart {
+        margin: 18px 0 0;
+      }
+      details,
+      #comparison {
+        margin-top: 16px;
+      }
+      summary {
+        font-weight: 650;
+      }
+      details p {
+        margin: 12px 0;
+      }
+      a {
+        color: var(--blue);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 20px 0 34px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 12px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        text-align: right;
+        padding: 9px 5px;
+        border-bottom: 1px solid var(--line);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      #pin {
+        background: var(--blue);
+        color: white;
+      }
+      #pick {
+        display: none;
+      }
+      #reset {
+        font-size: 13px;
+        color: var(--blue);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 1000px) {
+        main {
+          display: block;
+          padding-top: 16px;
+        }
+        nav {
+          display: none;
+        }
+        #pick {
+          display: block;
+          margin: 0 0 20px;
+        }
+        header > div {
+          min-height: 60px;
+        }
+      }
+      @media (max-width: 710px) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin: 16px 0;
+        }
+        header small {
+          display: none;
+        }
+        main,
+        header > div,
+        footer {
+          width: 92%;
+        }
+        .card,
+        details {
+          border-radius: 14px;
+        }
+        #actions {
+          justify-content: flex-start;
+        }
+        #actions button {
+          font-size: 13px;
+          padding: 9px;
+        }
+        .brand {
+          font-size: 22px;
+        }
+        td,
+        th {
+          font-size: 13px;
+        }
+      }
+      @media print {
+        nav,
+        #pick,
+        button,
+        footer,
+        header a {
+          display: none !important;
+        }
+        main {
+          display: block;
+          width: 100%;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        header,
+        #result,
+        #result * {
+          color: black !important;
+          background: white !important;
+        }
+        .chart {
+          display: none;
+        }
+        .card {
+          break-inside: avoid;
+        }
+        details {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#8ee7ca" />
+            <path
+              d="M9 10v9a9 9 0 0 0 18 0V8M18 8v11"
+              fill="none"
+              stroke="#172541"
+              stroke-width="4"
+            /></svg
+          >Unitwise
+        </div>
+        <small>CANADA &nbsp; / &nbsp; CAD</small
+        ><a href="https://github.com/Somiltech7374/Unitwise">GitHub ↗</a>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <nav aria-label="Calculators"></nav>
+        <label id="pick"
+          >Choose a calculator<select id="chooser"></select
+        ></label>
+      </aside>
+      <article>
+        <div id="category" class="cap"></div>
+        <h1></h1>
+        <p id="intro"></p>
+        <div class="grid">
+          <section class="card">
+            <div class="row">
+              <h2>Your numbers</h2>
+              <button id="reset">Reset example</button>
+            </div>
+            <form id="fields"></form>
+          </section>
+          <section
+            class="card"
+            id="result"
+            aria-live="polite"
+            aria-atomic="true"
+          ></section>
+        </div>
+        <div class="row" id="actions">
+          <button id="pin">Compare scenarios</button
+          ><button id="export">Export CSV ↓</button
+          ><button id="print">Print / PDF</button>
+        </div>
+        <section class="card" id="comparison" hidden></section>
+        <details id="method">
+          <summary>How this works</summary>
+          <p id="formula"></p>
+          <div id="source"></div>
+        </details>
+        <details id="schedule" hidden>
+          <summary id="scheduleTitle"></summary>
+          <div class="scroll" id="table"></div>
+        </details>
+      </article>
+    </main>
+    <footer>
+      <span>Unitwise 2.0 · Estimates in CAD · Inputs stay in this tab</span
+      ><a href="https://github.com/Somiltech7374/Unitwise/issues"
+        >Report a problem ↗</a
+      >
+    </footer>
+    <script>
+      function calculate(values) {
+        const cents = values.map((raw, i) => {
+          const s = raw.trim();
+          if (
+            !/^\d{1,7}(\.\d{1,2})?$/.test(s) ||
+            (i === 3 && !/^\d{1,6}$/.test(s))
+          )
+            throw Error(
+              i === 3
+                ? "Enter whole units from 0 to 999999."
+                : "Enter nonnegative amounts up to $9,999,999.99 with at most two decimal places. Leave out commas and currency signs.",
+            );
+          return i === 3 ? Number(s) : Math.round(Number(s) * 100);
+        });
+        const [price, cost, fixed, units, goal] = cents;
+        const margin = price - cost;
+        const required = (amount) =>
+          amount === 0 ? 0 : margin > 0 ? Math.ceil(amount / margin) : null;
+        return {
+          price,
+          cost,
+          fixed,
+          units,
+          goal,
+          margin,
+          be: required(fixed),
+          target: required(fixed + goal),
+          sales: price * units,
+          profit: margin * units - fixed,
+        };
+      }
+      const money = (x) =>
+        new Intl.NumberFormat("en-CA", {
+          style: "currency",
+          currency: "CAD",
+          currencyDisplay: "narrowSymbol",
+        }).format(Math.abs(x) < 0.005 ? 0 : x);
+      const fmt = (x) =>
+        x.toLocaleString("en-CA", {
+          maximumFractionDigits: 2,
+          minimumFractionDigits: 0,
+        });
+      const ratio = (a, b, s = 1, end = "×") =>
+        b ? fmt((a / b) * s) + end : "Undefined";
+      const pct = (a, b) => ratio(a, b, 100, "%");
+      const field = (name, value, type = "cash", max = 9999999.99) => [
+        name,
+        String(value),
+        type,
+        max,
+      ];
+      const years = (name, n) => field(name, n, "whole", 60);
+      const rate = (name, n, max = 100) => field(name, n, "percent", max);
+      const group = ["Business", "Finance", "Planning"];
+      const provinces = {
+        Alberta: [5, 0],
+        "British Columbia": [5, 7],
+        Manitoba: [5, 7],
+        "New Brunswick": [15, 0],
+        "Newfoundland and Labrador": [15, 0],
+        "Northwest Territories": [5, 0],
+        "Nova Scotia": [14, 0],
+        Nunavut: [5, 0],
+        Ontario: [13, 0],
+        "Prince Edward Island": [15, 0],
+        Quebec: [5, 9.975],
+        Saskatchewan: [5, 6],
+        Yukon: [5, 0],
+      };
+      const sources = {
+        tax: [
+          "CRA · Sales tax rates",
+          "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+        ],
+        mortgage: [
+          "FCAC · Mortgage calculator",
+          "https://itools-ioutils.fcac-acfc.gc.ca/MC-CH/MCCalc-CHCalc-eng.aspx",
+        ],
+        breakEven: [
+          "OpenStax · Cost-volume-profit analysis",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-summary",
+        ],
+      };
+      function result(label, value, note, rows, bars = [], table = null) {
+        return { label, value, note, rows, bars, table };
+      }
+      function requireValue(test, message, index) {
+        if (!test) throw Object.assign(Error(message), { index });
+      }
+      function evaluateTool(tool, raw) {
+        const values = tool.fields.map(([label, initial, type, max], i) => {
+          const s = String(raw[i] ?? "").trim();
+          if (Array.isArray(type)) {
+            requireValue(type.includes(s), "Choose a valid option.", i);
+            return s;
+          }
+          const whole = type === "whole" || type === "units";
+          const valid = whole
+            ? /^\d+$/
+            : type === "percent"
+              ? /^\d+(\.\d{1,4})?$/
+              : /^\d+(\.\d{1,2})?$/;
+          const min = type === "whole" ? 1 : 0;
+          requireValue(
+            valid.test(s) && +s >= min && +s <= max,
+            label +
+              " must be " +
+              (whole ? "a whole number " : "") +
+              "between " +
+              min +
+              " and " +
+              fmt(max) +
+              (whole
+                ? "."
+                : type === "cash"
+                  ? ". Use at most two decimals and no commas."
+                  : ". Use at most four decimals."),
+            i,
+          );
+          return +s;
+        });
+        return tool.run(...values);
+      }
+      function debt(mortgage) {
+        return {
+          id: mortgage ? "mortgage" : "loan",
+          group: 1,
+          name: mortgage ? "Mortgage" : "Loan payment",
+          intro: mortgage
+            ? "Estimate monthly payments on a Canadian fixed-rate mortgage."
+            : "Plan a fixed-rate loan with monthly repayments.",
+          fields: [
+            field("Principal borrowed ($)", mortgage ? 450000 : 15000),
+            rate("Nominal annual rate (%)", mortgage ? 4.5 : 7),
+            years("Amortization (years)", mortgage ? 25 : 5),
           ],
-          { type: "text/csv" },
-        ),
-      );
-      link.download = "unitwise.csv";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    };
-    render();
-  </script>
+          method:
+            "Monthly rate r = " +
+            (mortgage
+              ? "(1 + annual rate ÷ 2)^(1/6) − 1 for semi-annual compounding"
+              : "annual rate ÷ 12 for monthly compounding") +
+            ". Payment = principal × r ÷ [1 − (1 + r)^−months]. At zero interest, divide principal by months. Assumes end-of-month payments and an unchanged rate throughout amortization, including renewals. Excludes fees, taxes and insurance. Totals use unrounded payments.",
+          run(p, a, y) {
+            const r = mortgage ? Math.expm1(Math.log1p(a / 200) / 6) : a / 1200,
+              n = y * 12;
+            const pay = r ? (p * r) / -Math.expm1(-n * Math.log1p(r)) : p / n;
+            const interest = Math.max(0, pay * n - p);
+            const schedule = [];
+            let prev = p;
+            for (let k = 1; k <= y; k++) {
+              const bal = r
+                ? (pay * -Math.expm1(-(n - k * 12) * Math.log1p(r))) / r
+                : p * (1 - k / y);
+              const principal = prev - bal;
+              schedule.push([
+                k,
+                money(principal),
+                money(Math.max(0, pay * 12 - principal)),
+                money(bal),
+              ]);
+              prev = bal;
+            }
+            return result(
+              "Monthly payment",
+              money(pay),
+              n +
+                " payments at a constant rate. " +
+                (mortgage
+                  ? "Renewal rates can change."
+                  : "Interest compounds monthly."),
+              [
+                ["Total interest", money(interest)],
+                ["Total paid", money(pay * n)],
+                ["First month interest", money(p * r)],
+              ],
+              [
+                ["Principal", p],
+                ["Interest", interest],
+              ],
+              [["Year", "Principal paid", "Interest", "Balance"], schedule],
+            );
+          },
+        };
+      }
+      const toolsList = [
+        {
+          id: "breakEven",
+          group: 0,
+          name: "Break-even",
+          intro:
+            "How many units cover your costs and meet your monthly profit goal?",
+          fields: [
+            field("Price per unit ($)", 50),
+            field("Variable cost per unit ($)", 30),
+            field("Monthly fixed costs ($)", 2400),
+            field("Expected units sold", 150, "units", 999999),
+            field("Monthly profit goal ($)", 1000),
+          ],
+          method:
+            "Unit contribution = price − variable cost. Divide fixed costs plus the desired profit by contribution and round up to whole units. For break-even use zero desired profit. Assumes one product, constant costs and price, before tax and financing. Zero sales cover zero overhead even if each sale loses money.",
+          run(...args) {
+            const { margin, be, target, sales, profit, units, goal } =
+              calculate(args.map(String));
+            return result(
+              "Monthly break-even",
+              be === null ? "Unreachable" : fmt(be) + " units",
+              margin <= 0
+                ? "Each sale " +
+                    (margin < 0
+                      ? "loses " + money(-margin / 100) + "."
+                      : "contributes $0.")
+                : profit >= goal
+                  ? "Goal reached with " +
+                    money((profit - goal) / 100) +
+                    " to spare."
+                  : fmt(target - units) +
+                    " more units to reach your profit goal.",
+              [
+                ["Contribution per unit", money(margin / 100)],
+                ["Expected revenue", money(sales / 100)],
+                ["Operating profit", money(profit / 100)],
+                [
+                  "Units for profit goal",
+                  target === null ? "Unreachable" : fmt(target),
+                ],
+              ],
+              [
+                ["Revenue", sales / 100],
+                ["Total costs", (sales - profit) / 100],
+              ],
+            );
+          },
+        },
+        {
+          id: "margin",
+          group: 0,
+          name: "Margin & markup",
+          intro:
+            "Compare what you earn on a sale with what you paid for the product.",
+          fields: [
+            field("Unit cost ($)", 36),
+            field("Selling price ($)", 60),
+            rate("Target gross margin (%)", 40, 99.99),
+          ],
+          method:
+            "Gross margin = gross profit ÷ revenue. Markup = gross profit ÷ cost. For the target price, divide cost by (1 − target margin) and round up to a cent. Excludes overhead and sales taxes.",
+          run(c, p, g) {
+            const cost = Math.round(c * 100),
+              price = Math.round(p * 100),
+              diff = price - cost;
+            const target =
+              Math.max(
+                1,
+                Math.ceil((cost * 1e6) / (1e6 - Math.round(g * 10000))),
+              ) / 100;
+            return result(
+              "Gross margin",
+              pct(diff, price),
+              "A sale earns " + money(diff / 100) + " before overhead.",
+              [
+                ["Markup", pct(diff, cost)],
+                ["Price for target margin", money(target)],
+                ["Profit at target", money(target - c)],
+              ],
+              [
+                ["Selling price", p],
+                ["Cost", c],
+                ["Target price", target],
+              ],
+            );
+          },
+        },
+        {
+          id: "tax",
+          group: 0,
+          name: "Sales tax",
+          intro:
+            "Estimate GST, HST and provincial tax on a standard taxable purchase.",
+          fields: [
+            field(
+              "Province or territory",
+              "British Columbia",
+              Object.keys(provinces),
+            ),
+            field("Price before tax ($)", 100),
+          ],
+          method:
+            "Standard rates checked December 19, 2026. Apply each rate independently to the pre-tax price, rounding each component to cents. Choose the place of supply. Exempt, zero-rated and special-rate products, rebates and different provincial tax bases are outside this estimate. Verify rates before invoicing.",
+          run(region, price) {
+            const [f, p] = provinces[region],
+              base = Math.round(price * 100);
+            const tax = (r) =>
+              Math.round((base * Math.round(r * 1000)) / 100000);
+            const gst = tax(f),
+              pst = tax(p),
+              total = gst + pst;
+            const rows = [
+              ["Before tax", money(price)],
+              [(f === 5 ? "GST" : "HST") + " · " + f + "%", money(gst / 100)],
+            ];
+            if (p)
+              rows.push([
+                (region === "Quebec"
+                  ? "QST"
+                  : region === "Manitoba"
+                    ? "RST"
+                    : "PST") +
+                  " · " +
+                  p +
+                  "%",
+                money(pst / 100),
+              ]);
+            rows.push(["Total tax", money(total / 100)]);
+            return result(
+              "Total after tax",
+              money((base + total) / 100),
+              region +
+                " · " +
+                Number((f + p).toFixed(3)) +
+                "% combined standard rate.",
+              rows,
+              [
+                ["Base price", price],
+                ["Tax", total / 100],
+              ],
+            );
+          },
+        },
+        {
+          id: "depreciation",
+          group: 0,
+          name: "Depreciation",
+          intro:
+            "Compare straight-line and double-declining book depreciation.",
+          fields: [
+            field("Purchase cost ($)", 12000),
+            field("Residual value ($)", 2000),
+            years("Useful life (years)", 5),
+            field("Method", "Straight-line", [
+              "Straight-line",
+              "Double-declining",
+            ]),
+          ],
+          method:
+            "Straight-line spreads depreciable cost evenly. Double-declining applies twice the straight-line rate to opening value, with a residual floor and a final-year adjustment to residual. Full years only. This is book depreciation, not Canadian tax CCA.",
+          run(c, s, n, m) {
+            requireValue(
+              s <= c,
+              "Residual value cannot exceed purchase cost.",
+              1,
+            );
+            let prev = c,
+              rows = [];
+            for (let k = 1; k <= n; k++) {
+              let end =
+                k === n
+                  ? s
+                  : m === "Straight-line"
+                    ? c - ((c - s) * k) / n
+                    : Math.max(s, prev * (1 - 2 / n));
+              end = Math.round(end * 100) / 100;
+              rows.push([k, money(prev), money(prev - end), money(end)]);
+              prev = end;
+            }
+            return result(
+              "Year one expense",
+              rows[0][2],
+              m + " over " + n + " years.",
+              [
+                ["Depreciable amount", money(c - s)],
+                ["End of year one", rows[0][3]],
+                ["Final book value", money(s)],
+              ],
+              [
+                ["Cost", c],
+                ["Residual", s],
+              ],
+              [["Year", "Opening", "Expense", "Closing"], rows],
+            );
+          },
+        },
+        {
+          id: "ratios",
+          group: 0,
+          name: "Financial ratios",
+          intro:
+            "Review short-term liquidity and the share of assets funded by liabilities.",
+          fields: [
+            field("Current assets ($)", 80000),
+            field("Quick assets ($)", 52000),
+            field("Current liabilities ($)", 40000),
+            field("Total assets ($)", 200000),
+            field("Total liabilities ($)", 90000),
+          ],
+          method:
+            "Current and quick ratios divide their respective assets by current liabilities. Quick assets include cash, readily marketable securities and net receivables. The liabilities ratio uses all liabilities divided by all assets. Use balances from the same date. A zero denominator is undefined.",
+          run(a, q, l, t, d) {
+            requireValue(
+              q <= a,
+              "Quick assets cannot exceed current assets.",
+              1,
+            );
+            requireValue(
+              t >= a,
+              "Total assets must include current assets.",
+              3,
+            );
+            requireValue(
+              d >= l,
+              "Total liabilities must include current liabilities.",
+              4,
+            );
+            return result(
+              "Current ratio",
+              ratio(a, l),
+              "Working capital is " + money(a - l) + ".",
+              [
+                ["Quick ratio", ratio(q, l)],
+                ["Liabilities / assets", pct(d, t)],
+                ["Book equity", money(t - d)],
+              ],
+              [
+                ["Current assets", a],
+                ["Current liabilities", l],
+              ],
+            );
+          },
+        },
+        debt(false),
+        debt(true),
+        {
+          id: "savings",
+          group: 2,
+          name: "Savings growth",
+          intro:
+            "Explore how regular deposits and compound interest build a balance.",
+          fields: [
+            field("Starting balance ($)", 2000),
+            field("Monthly deposit ($)", 250),
+            rate("Nominal annual return (%)", 5, 15),
+            years("Time horizon (years)", 10),
+          ],
+          method:
+            "Every month, multiply the prior balance by (1 + annual return ÷ 12), then add the deposit. Assumes a constant monthly compounded return before fees, taxes and inflation. Actual returns vary.",
+          run(p, d, r, y) {
+            let balance = p,
+              rows = [];
+            for (let k = 1; k <= y * 12; k++) {
+              balance = balance * (1 + r / 1200) + d;
+              if (k % 12 === 0)
+                rows.push([
+                  k / 12,
+                  money(p + k * d),
+                  money(balance - p - k * d),
+                  money(balance),
+                ]);
+            }
+            const paid = p + y * 12 * d,
+              gain = balance - paid;
+            return result(
+              "Projected balance",
+              money(balance),
+              "After " + y + " years of month-end deposits.",
+              [
+                ["Total contributed", money(paid)],
+                ["Estimated growth", money(gain)],
+              ],
+              [
+                ["Contributions", paid],
+                ["Growth", gain],
+              ],
+              [["Year", "Contributed", "Growth", "Balance"], rows],
+            );
+          },
+        },
+        {
+          id: "npv",
+          group: 2,
+          name: "Net present value",
+          intro:
+            "Assess a project with equal annual cash inflows and a final resale value.",
+          fields: [
+            field("Initial investment ($)", 25000),
+            field("Annual net inflow ($)", 6500),
+            rate("Discount rate (%)", 8),
+            years("Project life (years)", 5),
+            field("Terminal proceeds ($)", 1000),
+          ],
+          method:
+            "Discount each year-end net inflow by (1 + discount rate)^year. Add terminal proceeds only in the final year. NPV is the total discounted inflows minus the initial investment at time zero. Enter net cash flows after any relevant expenses or taxes.",
+          run(c, d, r, n, s) {
+            let pv = 0,
+              rows = [];
+            for (let k = 1; k <= n; k++) {
+              const flow = d + (k === n ? s : 0),
+                v = flow / (1 + r / 100) ** k;
+              pv += v;
+              rows.push([k, money(flow), money(v), money(pv - c)]);
+            }
+            return result(
+              "Net present value",
+              money(pv - c),
+              Math.abs(pv - c) < 0.005
+                ? "The project breaks even at this discount rate."
+                : pv > c
+                  ? "Discounted inflows exceed the initial investment."
+                  : "Discounted inflows fall short of the initial investment.",
+              [
+                ["Present value of inflows", money(pv)],
+                ["Profitability index", ratio(pv, c)],
+              ],
+              [
+                ["Initial cost", c],
+                ["Discounted inflows", pv],
+              ],
+              [["Year", "Cash in", "Present value", "Cumulative NPV"], rows],
+            );
+          },
+        },
+        {
+          id: "budget",
+          group: 2,
+          name: "Monthly budget",
+          intro:
+            "Check how much take-home pay remains after spending and planned savings.",
+          fields: [
+            field("Take-home pay ($)", 3200),
+            field("Housing & utilities ($)", 1200),
+            field("Other essentials ($)", 700),
+            field("Debt payments ($)", 200),
+            field("Flexible spending ($)", 400),
+            field("Savings goal ($)", 500),
+          ],
+          method:
+            "Subtract all listed monthly expenses and payments from net income. Subtract planned savings separately to find unallocated cash. A negative amount indicates a shortfall. Avoid counting the same expense twice.",
+          run(p, h, e, d, f, g) {
+            const cost = h + e + d + f,
+              free = p - cost;
+            return result(
+              "After planned savings",
+              money(free - g),
+              free - g < -0.005
+                ? "Your plan exceeds take-home pay."
+                : "Your plan fits within take-home pay.",
+              [
+                ["Total spending", money(cost)],
+                ["Before savings", money(free)],
+                ["Planned savings rate", pct(g, p)],
+              ],
+              [
+                ["Take-home pay", p],
+                ["Spending", cost],
+                ["Savings goal", g],
+              ],
+            );
+          },
+        },
+      ];
+    </script>
+    <script>
+      const $ = (selector) => document.querySelector(selector);
+      const saved = new Map(),
+        pins = new Map();
+      let current, output;
+      const inputs = () => Array.from($("#fields").elements, (el) => el.value);
+      const defaults = (t) => t.fields.map((f) => f[1]);
+      function table(head, rows) {
+        const cells = (r, tag) =>
+          "<tr>" +
+          r.map((v) => "<" + tag + ">" + v + "</" + tag + ">").join("") +
+          "</tr>";
+        return (
+          "<table><thead>" +
+          cells(head, "th") +
+          "</thead><tbody>" +
+          rows.map((r) => cells(r, "td")).join("") +
+          "</tbody></table>"
+        );
+      }
+      function metricRows(o) {
+        return [[o.label, o.value], ...o.rows];
+      }
+      function comparisonRows() {
+        const pinned = pins.get(current.id);
+        const previous = new Map(metricRows(pinned.output)),
+          now = new Map(metricRows(output));
+        const changed = current.fields
+          .map(([name], i) => [name, pinned.raw[i].trim(), inputs()[i].trim()])
+          .filter((x) => x[1] !== x[2]);
+        return [
+          ...changed,
+          ...Array.from(new Set([...previous.keys(), ...now.keys()]), (k) => [
+            k,
+            previous.get(k) ?? "—",
+            now.get(k) ?? "—",
+          ]),
+        ];
+      }
+      function render() {
+        const raw = inputs(),
+          id = current.id,
+          pinned = pins.has(id);
+        const panel = $("#result");
+        saved.set(id, raw);
+        for (const el of $("#fields").elements)
+          el.removeAttribute("aria-invalid");
+        $("#comparison").hidden = $("#schedule").hidden = true;
+        $("#pin").textContent = pinned
+          ? "Clear comparison"
+          : "Compare scenarios";
+        $("#pin").disabled =
+          $("#export").disabled =
+          $("#print").disabled =
+            false;
+        try {
+          output = evaluateTool(current, raw);
+        } catch (error) {
+          output = null;
+          if (error.index != null)
+            $("#fields").elements[error.index].setAttribute(
+              "aria-invalid",
+              "true",
+            );
+          panel.textContent = error.message;
+          $("#export").disabled = $("#print").disabled = true;
+          $("#pin").disabled = !pinned;
+          return;
+        }
+        const { label, value, note, rows, bars, table: annual } = output;
+        const max = Math.max(...bars.map((b) => b[1]), 0);
+        panel.innerHTML =
+          '<div class="cap">' +
+          label +
+          "</div><b>" +
+          value +
+          "</b><p>" +
+          note +
+          "</p>" +
+          rows
+            .map(
+              ([k, v]) =>
+                '<div class="row"><span>' +
+                k +
+                "</span><strong>" +
+                v +
+                "</strong></div>",
+            )
+            .join("") +
+          '<div class="chart">' +
+          bars
+            .map(
+              ([label, v]) =>
+                '<div class="key"><span>' +
+                label +
+                "</span><span>" +
+                money(v) +
+                '</span></div><div class="bar"><i style="width:' +
+                (max ? (100 * v) / max : 0) +
+                '%"></i></div>',
+            )
+            .join("") +
+          "</div>";
+        if (annual) {
+          $("#schedule").hidden = false;
+          $("#scheduleTitle").textContent =
+            "Annual schedule · " + annual[1].length + " years";
+          $("#table").innerHTML = table(...annual);
+        }
+        if (pinned) {
+          $("#comparison").hidden = false;
+          $("#comparison").innerHTML =
+            '<h2>Scenario comparison</h2><p>Change an input above to compare with your saved example.</p><div class="scroll">' +
+            table(["Metric", "Saved", "Current"], comparisonRows()) +
+            "</div>";
+        }
+      }
+      function openTool() {
+        current =
+          toolsList.find((t) => t.id === location.hash.slice(1)) ||
+          toolsList[0];
+        const { id, name, intro, fields, method, group: g } = current;
+        document.title = name + " · Unitwise";
+        $("#chooser").value = id;
+        for (const b of document.querySelectorAll("nav button"))
+          b.setAttribute("aria-current", String(b.dataset.id === id));
+        $("#category").textContent =
+          group[g] +
+          " / " +
+          String(toolsList.indexOf(current) + 1).padStart(2, "0") +
+          " of 10";
+        $("h1").textContent = name;
+        $("#intro").textContent = intro;
+        $("#formula").textContent = method;
+        $("#source").innerHTML = sources[id]
+          ? '<a href="' + sources[id][1] + '">' + sources[id][0] + " ↗</a>"
+          : "";
+        $("#schedule").open = $("#method").open = false;
+        $("#fields").innerHTML = fields
+          .map(
+            ([label, initial, type]) =>
+              "<label>" +
+              label +
+              (Array.isArray(type)
+                ? "<select>" +
+                  type
+                    .map((option) => "<option>" + option + "</option>")
+                    .join("") +
+                  "</select>"
+                : '<input autocomplete="off" maxlength="18" inputmode="' +
+                  (["whole", "units"].includes(type) ? "numeric" : "decimal") +
+                  '">') +
+              "</label>",
+          )
+          .join("");
+        const raw = saved.get(id) || defaults(current);
+        raw.forEach((v, i) => ($("#fields").elements[i].value = v));
+        render();
+      }
+      group.forEach((g, i) => {
+        const items = toolsList.filter((t) => t.group === i);
+        $("nav").insertAdjacentHTML(
+          "beforeend",
+          "<small>" +
+            g +
+            "</small>" +
+            items
+              .map(
+                (t) =>
+                  '<button data-id="' +
+                  t.id +
+                  '"><span>' +
+                  String(toolsList.indexOf(t) + 1).padStart(2, "0") +
+                  "</span>" +
+                  t.name +
+                  "</button>",
+              )
+              .join(""),
+        );
+        $("#chooser").insertAdjacentHTML(
+          "beforeend",
+          '<optgroup label="' +
+            g +
+            '">' +
+            items
+              .map(
+                (t) => '<option value="' + t.id + '">' + t.name + "</option>",
+              )
+              .join("") +
+            "</optgroup>",
+        );
+      });
+      $("nav").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b) location.hash = b.dataset.id;
+      };
+      $("#chooser").onchange = (e) => (location.hash = e.target.value);
+      window.onhashchange = openTool;
+      $("#fields").oninput = render;
+      $("#fields").onsubmit = (e) => e.preventDefault();
+      $("#reset").onclick = () => {
+        saved.delete(current.id);
+        pins.delete(current.id);
+        openTool();
+      };
+      $("#pin").onclick = () => {
+        if (pins.has(current.id)) pins.delete(current.id);
+        else if (output) pins.set(current.id, { raw: inputs(), output });
+        render();
+        if (!$("#comparison").hidden)
+          $("#comparison").scrollIntoView({ block: "nearest" });
+      };
+      $("#print").onclick = () => window.print();
+      $("#export").onclick = () => {
+        if (!output) return;
+        const rows = [
+          ["Unitwise", current.name],
+          ["Input", "Value"],
+          ...current.fields.map(([label], i) => [label, inputs()[i].trim()]),
+          [],
+          ["Metric", "Result"],
+          ...metricRows(output),
+        ];
+        if (pins.has(current.id))
+          rows.push([], ["Metric", "Saved", "Current"], ...comparisonRows());
+        if (output.table) rows.push([], output.table[0], ...output.table[1]);
+        rows.push([], ["Method", current.method]);
+        const csv = rows
+          .map((row) =>
+            row
+              .map((x) => '"' + String(x).replaceAll('"', '""') + '"')
+              .join(","),
+          )
+          .join("\r\n");
+        const a = document.createElement("a");
+        a.download = "Unitwise-" + current.id + ".csv";
+        a.href = URL.createObjectURL(
+          new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }),
+        );
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      };
+      openTool();
+    </script>
+  </body>
 </html>
